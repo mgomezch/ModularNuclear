@@ -12,6 +12,7 @@ public final class CompactLoopMachines {
 
     private CompactLoopMachines() {}
 
+    // Applied Bureaucratics holds 32300 to 32349, past the last of these.
     /** A kind of compact machine: its ids run from firstId (MV) to firstId + 4 (LuV). */
     public enum Kind {
 

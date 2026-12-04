@@ -15,6 +15,8 @@ import com.gtnewhorizons.modularnuclear.common.metatileentity.multi.MTENuclearRe
 
 import gregtech.api.enums.GTValues;
 
+// Our GregTech machine IDs run from 32100 to 32234, and Applied Bureaucratics holds 32300 to 32349. Before taking
+// more, see Note [GregTech machine IDs] in Applied Bureaucratics.
 public class ModMetaTileEntities {
 
     public static final int ID_NUCLEAR_BUS = 32100;
