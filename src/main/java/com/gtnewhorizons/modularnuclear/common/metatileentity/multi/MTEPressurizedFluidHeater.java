@@ -12,6 +12,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.IChatComponent;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -36,6 +37,7 @@ import com.gtnewhorizons.modularnuclear.common.metatileentity.multi.structure.Pr
 import com.gtnewhorizons.modularnuclear.common.nuclear.CoolantPassage;
 import com.gtnewhorizons.modularnuclear.common.nuclear.NuclearSimulationEngine;
 import com.gtnewhorizons.modularnuclear.common.util.CoolantFluidHelper;
+import com.gtnewhorizons.modularnuclear.common.util.GTInfoDataCompat;
 import com.gtnewhorizons.modularnuclear.common.util.LocalizedText;
 import com.gtnewhorizons.modularnuclear.common.util.MultiblockStartup;
 import com.gtnewhorizons.modularnuclear.common.util.StructureChunks;
@@ -1143,6 +1145,11 @@ public class MTEPressurizedFluidHeater extends MTEExtendedPowerMultiBlockBase<MT
     }
 
     @Override
+    public void getInfoData(List<IChatComponent> info) {
+        GTInfoDataCompat.addLines(info, getInfoData());
+    }
+
+    // Compat: GTNH 2.9.3, mgomezch/ModularNuclear#50
     public String[] getInfoData() {
         HeaterPipeCasingTier pipeTier = getHeaterPipeCasingTier();
         String coilName = mCoilLevel != null ? mCoilLevel.getName() : "None";

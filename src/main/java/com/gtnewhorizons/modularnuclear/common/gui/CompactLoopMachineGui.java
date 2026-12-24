@@ -73,7 +73,7 @@ mode buttons.
 Under the error icon is the power slot of a machine that takes or gives EU, GregTech's own widget
 (createChargerSlot, Note [The compact machines' power slot]).
 
-The GUIs use only what GregTech and ModularUI 2 have in both GTNH 2.9.1 and the dailies; the link check covers
+The GUIs use only what GregTech and ModularUI 2 have in both GTNH 2.9.3 and the dailies; the link check covers
 them (Note [Link checks against a pack] in nh-dev's tools/linkcheck/check.py).
 */
 /** The base of the compact loop machines' GUIs. See Note [Compact machine GUIs] */

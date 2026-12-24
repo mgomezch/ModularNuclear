@@ -5907,7 +5907,7 @@ public class NuclearSimulationEngineTest {
         assertTrue(meltdownCombined.contains("MELTDOWN IMMINENT"));
 
         // 6. Test getExtraInfoData does not duplicate info
-        List<String> extraList = new ArrayList<>();
+        List<net.minecraft.util.IChatComponent> extraList = new ArrayList<>();
         reactor.getExtraInfoData(extraList);
         assertTrue(extraList.isEmpty(), "getExtraInfoData should be empty to prevent duplication in portable scanner");
     }

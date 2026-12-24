@@ -11,6 +11,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.IChatComponent;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.Constants;
@@ -35,6 +36,7 @@ import com.gtnewhorizons.modularnuclear.common.gui.CompactPumpGui;
 import com.gtnewhorizons.modularnuclear.common.gui.IReadoutLines;
 import com.gtnewhorizons.modularnuclear.common.nuclear.NuclearSimulationEngine;
 import com.gtnewhorizons.modularnuclear.common.util.CoolantFluidHelper;
+import com.gtnewhorizons.modularnuclear.common.util.GTInfoDataCompat;
 import com.gtnewhorizons.modularnuclear.common.util.StructureChunks;
 
 import gregtech.api.enums.GTValues;
@@ -534,6 +536,11 @@ public class MTECompactLoopPump extends MTETieredMachineBlock
     }
 
     @Override
+    public void getInfoData(List<IChatComponent> info) {
+        GTInfoDataCompat.addLines(info, getReadoutLines());
+    }
+
+    // Compat: GTNH 2.9.3, mgomezch/ModularNuclear#50
     public String[] getInfoData() {
         return getReadoutLines().toArray(new String[0]);
     }

@@ -1,11 +1,14 @@
 package com.gtnewhorizons.modularnuclear.common.metatileentity.multi;
 
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.IChatComponent;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
@@ -32,6 +35,7 @@ import com.gtnewhorizons.modularnuclear.common.metatileentity.multi.structure.Ph
 import com.gtnewhorizons.modularnuclear.common.metatileentity.multi.structure.PressurizedHeatExchangerStructure;
 import com.gtnewhorizons.modularnuclear.common.nuclear.CoolantPassage;
 import com.gtnewhorizons.modularnuclear.common.util.FreezerRecipeEnergy;
+import com.gtnewhorizons.modularnuclear.common.util.GTInfoDataCompat;
 import com.gtnewhorizons.modularnuclear.common.util.MultiblockStartup;
 import com.gtnewhorizons.modularnuclear.common.util.StructureChunks;
 import com.gtnewhorizons.modularui.api.widget.IWidgetBuilder;
@@ -1299,10 +1303,24 @@ public class MTEPressurizedHeatExchanger extends MTEEnhancedMultiBlockBase<MTEPr
         return l;
     }
 
+    // Compat: GTNH 2.9.3, mgomezch/ModularNuclear#50
+    private static final MethodHandle SUPER_INFO_DATA_210 = GTInfoDataCompat
+        .findSuperInfoData210(MethodHandles.lookup(), MTEPressurizedHeatExchanger.class);
+    // Compat: GTNH 2.9.3, mgomezch/ModularNuclear#50
+    private static final MethodHandle SUPER_INFO_DATA_LEGACY = GTInfoDataCompat
+        .findSuperInfoDataLegacy(MethodHandles.lookup(), MTEPressurizedHeatExchanger.class);
+
     /** The scanner's lines: GregTech's, then the gas modes'. */
     @Override
+    public void getInfoData(List<IChatComponent> info) {
+        GTInfoDataCompat.invokeSuper210(SUPER_INFO_DATA_210, this, info);
+        GTInfoDataCompat.addLines(info, getReadoutLines());
+    }
+
+    // Compat: GTNH 2.9.3, mgomezch/ModularNuclear#50
     public String[] getInfoData() {
-        java.util.List<String> lines = new ArrayList<>(java.util.Arrays.asList(super.getInfoData()));
+        java.util.List<String> lines = new ArrayList<>();
+        GTInfoDataCompat.appendSuperLegacy(SUPER_INFO_DATA_LEGACY, this, lines);
         lines.addAll(getReadoutLines());
         return lines.toArray(new String[0]);
     }

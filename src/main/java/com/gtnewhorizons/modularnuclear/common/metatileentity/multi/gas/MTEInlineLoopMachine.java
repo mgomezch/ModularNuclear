@@ -8,6 +8,7 @@ import java.util.Set;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.IChatComponent;
 
 import com.gtnewhorizon.structurelib.alignment.constructable.ISurvivalConstructable;
 import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
@@ -29,6 +30,7 @@ import com.gtnewhorizons.modularnuclear.common.metatileentity.hatch.MTEHatchPres
 import com.gtnewhorizons.modularnuclear.common.metatileentity.hatch.MTEHatchPressurizedOutput;
 import com.gtnewhorizons.modularnuclear.common.metatileentity.multi.MTECoolantPump;
 import com.gtnewhorizons.modularnuclear.common.metatileentity.multi.structure.CountedHatchElement;
+import com.gtnewhorizons.modularnuclear.common.util.GTInfoDataCompat;
 import com.gtnewhorizons.modularnuclear.common.util.MultiblockStartup;
 import com.gtnewhorizons.modularnuclear.common.util.StructureChunks;
 import com.gtnewhorizons.modularui.api.widget.IWidgetBuilder;
@@ -469,6 +471,11 @@ public abstract class MTEInlineLoopMachine<T extends MTEInlineLoopMachine<T>> ex
     }
 
     @Override
+    public void getInfoData(List<IChatComponent> info) {
+        GTInfoDataCompat.addLines(info, getReadoutLines());
+    }
+
+    // Compat: GTNH 2.9.3, mgomezch/ModularNuclear#50
     public String[] getInfoData() {
         List<String> lines = new ArrayList<>(getReadoutLines());
         return lines.toArray(new String[0]);

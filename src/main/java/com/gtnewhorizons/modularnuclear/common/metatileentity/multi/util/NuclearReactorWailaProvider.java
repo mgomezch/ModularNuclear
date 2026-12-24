@@ -378,7 +378,7 @@ public class NuclearReactorWailaProvider {
         return list.toArray(new String[0]);
     }
 
-    public static void getExtraInfoData(MTENuclearReactor reactor, List<String> info) {
+    public static void getExtraInfoData(MTENuclearReactor reactor, List<net.minecraft.util.IChatComponent> info) {
         // Main telemetry is exposed through getInfoData() so portable scanners and GT sensor cards
         // do not display duplicate entries.
     }
