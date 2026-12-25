@@ -251,7 +251,8 @@ public class NuclearReactorGridWidget extends Widget<NuclearReactorGridWidget> i
 
         if (cell != null && (button == 0 || button == 1)) {
             boolean isShiftDown = GuiScreen.isShiftKeyDown();
-            EntityPlayer player = Minecraft.getMinecraft().thePlayer;
+            // See Note [Linking on a dedicated server]
+            EntityPlayer player = syncManager != null ? syncManager.getPlayer() : null;
             ItemStack cursorStack = (player != null && player.inventory != null) ? player.inventory.getItemStack()
                 : null;
 
