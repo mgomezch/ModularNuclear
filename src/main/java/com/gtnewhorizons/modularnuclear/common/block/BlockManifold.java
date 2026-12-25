@@ -38,6 +38,9 @@ public class BlockManifold extends BlockContainer {
     @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
     private net.minecraft.util.IIcon mIcon;
 
+    /** Set by the client's renderer when it registers; a dedicated server asks for it too, and has no renderer. */
+    public static int renderID = 0;
+
     public BlockManifold() {
         super(Material.iron);
         setBlockName("modularnuclear.coolant_loop.manifold");
@@ -49,7 +52,7 @@ public class BlockManifold extends BlockContainer {
 
     @Override
     public int getRenderType() {
-        return RenderBlockManifold.renderID >= 0 ? RenderBlockManifold.renderID : 0;
+        return renderID;
     }
 
     @Override

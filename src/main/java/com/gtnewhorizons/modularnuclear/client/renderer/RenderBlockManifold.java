@@ -11,6 +11,7 @@ import net.minecraft.world.IBlockAccess;
 
 import org.lwjgl.opengl.GL11;
 
+import com.gtnewhorizons.modularnuclear.common.block.BlockManifold;
 import com.gtnewhorizons.modularnuclear.common.tileentity.TileEntityManifold;
 
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
@@ -23,16 +24,14 @@ public class RenderBlockManifold implements ISimpleBlockRenderingHandler {
 
     public static final ThreadLocal<AxisAlignedBB> CURRENT_BOUNDS = new ThreadLocal<>();
 
-    public static int renderID = -1;
-
     public static void init() {
-        renderID = RenderingRegistry.getNextAvailableRenderId();
+        BlockManifold.renderID = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new RenderBlockManifold());
     }
 
     @Override
     public int getRenderId() {
-        return renderID;
+        return BlockManifold.renderID;
     }
 
     @Override
